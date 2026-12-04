@@ -541,6 +541,15 @@ def analyze_website(url: str) -> dict:
 
 ---
 
+## Ideas List — `PENDIENTES.md`
+
+**`PENDIENTES.md`** at the repository root is the product owner's list of ideas and improvements for every SegurSEO project — theme, API, Platform and worker. It is a symlink to `~/Dropbox/SegurSEO/PENDIENTES.md`, the same file in all four repositories, excluded through `.git/info/exclude` (local to this machine, so nothing in the repository mentions it). **Never commit it, never add it to `.gitignore`**, and never let it reach a build. If it does not exist, ignore all of this.
+
+- **Read it when there is no work in hand** or when asked what to do next, and suggest from it — this project's section first, then "Varios proyectos" and the others.
+- **Only the product owner ticks a box.** Never turn `- [ ]` into `- [x]`. When a change implements an item, say so ("esto cubre «…», ¿la marcas?") and leave the box as it is.
+- **Once an item is ticked**, move it from "Por hacer" to the top of "Hecho" the next time the file is edited for another reason, adding the version that shipped it.
+- **Add an item only when asked to**, at the top of its section, as `- [ ] Qué · fecha`, with an indented second line for detail if it needs one. Spanish, like the rest of the file.
+
 ## Commit Conventions
 
 Follow **Conventional Commits** format for all commit messages, always ready to copy-paste:
