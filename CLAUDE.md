@@ -550,6 +550,19 @@ def analyze_website(url: str) -> dict:
 - **Once an item is ticked**, move it from "Por hacer" to the top of "Hecho" the next time the file is edited for another reason, adding the version that shipped it.
 - **Add an item only when asked to**, at the top of its section, as `- [ ] Qué · fecha`, with an indented second line for detail if it needs one. Spanish, like the rest of the file.
 
+## Meeting Notes — `REUNIONES.md`
+
+**`REUNIONES.md`** at the repository root is the product owner's script for the periodic meeting with the whole team. Like `PENDIENTES.md`, it is a symlink to `~/Dropbox/SegurSEO/REUNIONES.md`, shared by all four repositories and excluded through `.git/info/exclude`: **never commit it, never add it to `.gitignore`.** If it does not exist, ignore all of this.
+
+Its top block, `# 🗓️ Próxima reunión — {fecha}`, has two product sections — 🖥️ Plataforma and 🎨 Theme, the only two the team sees — each with **Novedades** (in production), **Por desplegar** (done, not yet shipped) and **En desarrollo**; then the product owner's own sections (💶 Cobros, 🧑‍💼 Agentes, 📌 Otros temas, 🗣️ Durante la reunión: Peticiones, Bugs encontrados, Acuerdos). Past meetings sit below, newest first, after a `---`.
+
+- **Every `feat:` or `fix:` adds a line when its commit is presented**, under **Por desplegar** of the product where the team will see it — Plataforma or Theme, never the API or the worker by name, since the team has no technical background: a change there is told through what it changes in one of the two products, and one with no visible effect adds nothing. One line per user-visible change, and **one line per change however many repositories it touched**, so check the section before adding: ``- Qué se puede hacer ahora · `vX.Y.Z` ``. It is read aloud to the whole team, sales included, so plain Spanish: no file, function or field names, no jargon; fixes may be named as fixes, unlike the client-facing `changelog.txt`. Internal work (`refactor:`, `test:`, `docs:`, `chore:`) adds nothing.
+- **To Novedades only when told it is deployed** — or, for the theme, when its production zip is built.
+- **En desarrollo only when the product owner asks.**
+- **Never touch the product owner's sections** — the date, Cobros, Agentes, Otros temas, Durante la reunión — nor any past meeting.
+- **When told the meeting is over** ("cerramos la reunión"): rename the top block `# ✅ Reunión del {fecha}` and leave it as it is; put a fresh skeleton above it, carrying over whatever was still under Por desplegar and En desarrollo; then offer — never do unasked — to turn its Peticiones and Bugs encontrados into `PENDIENTES.md` items dated that day.
+- If there is no Próxima reunión block, create the skeleton first.
+
 ## Commit Conventions
 
 Follow **Conventional Commits** format for all commit messages, always ready to copy-paste:
